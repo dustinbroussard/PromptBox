@@ -36,24 +36,26 @@ export const PromptCard: React.FC<PromptCardProps> = ({
         }
       }}
     >
-      <div className="prompt-header">
-        <div>
-          <h3 className="prompt-title">{prompt.title}</h3>
-          <div className="prompt-meta">
-            Used {prompt.useCount} times • Last used {lastUsedText}
+      <div className="prompt-card-main">
+        <div className="prompt-header">
+          <div>
+            <h3 className="prompt-title">{prompt.title}</h3>
+            <div className="prompt-meta">
+              Used {prompt.useCount} times • Last used {lastUsedText}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="prompt-tags">
-        {prompt.tags.map((tag, idx) => (
-          <span key={idx} className="prompt-tag">
-            {tag}
-          </span>
-        ))}
-      </div>
+        <div className="prompt-tags">
+          {prompt.tags.map((tag, idx) => (
+            <span key={idx} className="prompt-tag">
+              {tag}
+            </span>
+          ))}
+        </div>
 
-      <div className="prompt-preview">{preview}</div>
+        <div className="prompt-preview">{preview}</div>
+      </div>
 
       <div className="prompt-actions" onClick={(e) => e.stopPropagation()}>
         <button

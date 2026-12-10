@@ -10,6 +10,8 @@ interface ControlsSectionProps {
   tagsWithCounts: Array<{ tag: string; count: number }>;
   sortOption: string;
   onSortChange: (sort: string) => void;
+  viewMode: 'grid' | 'list';
+  onViewModeChange: (mode: 'grid' | 'list') => void;
 }
 
 export const ControlsSection: React.FC<ControlsSectionProps> = ({
@@ -21,15 +23,44 @@ export const ControlsSection: React.FC<ControlsSectionProps> = ({
   onTagChange,
   tagsWithCounts,
   sortOption,
-  onSortChange
+  onSortChange,
+  viewMode,
+  onViewModeChange
 }) => {
   return (
     <>
       <section className="new-prompt-section">
         <button className="new-prompt-btn" id="new-prompt-btn" onClick={onNewPrompt}>
           <i className="fas fa-plus"></i>
-          New Prompt
+          <span>New Prompt</span>
         </button>
+
+        <div className="view-toggle" role="group" aria-label="Prompt layout view">
+          <button
+            type="button"
+            id="view-grid-btn"
+            className={`view-toggle-btn ${viewMode === 'grid' ? 'active' : ''}`}
+            onClick={() => onViewModeChange('grid')}
+            aria-pressed={viewMode === 'grid'}
+            aria-label="Grid view"
+            title="Grid view"
+          >
+            <i className="fas fa-th-large" aria-hidden="true"></i>
+            <span className="view-toggle-label">Grid</span>
+          </button>
+          <button
+            type="button"
+            id="view-list-btn"
+            className={`view-toggle-btn ${viewMode === 'list' ? 'active' : ''}`}
+            onClick={() => onViewModeChange('list')}
+            aria-pressed={viewMode === 'list'}
+            aria-label="List view"
+            title="List view"
+          >
+            <i className="fas fa-list" aria-hidden="true"></i>
+            <span className="view-toggle-label">List</span>
+          </button>
+        </div>
       </section>
 
       <section className="controls-section">

@@ -119,6 +119,10 @@ export const App: React.FC = () => {
   const [sortOption, setSortOption] = useState<string>(() => {
     return localStorage.getItem('pf_sort') || 'newest';
   });
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => {
+    const saved = localStorage.getItem('pf_viewMode');
+    return saved === 'list' ? 'list' : 'grid';
+  });
 
   // Notifications
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -526,6 +530,12 @@ export const App: React.FC = () => {
     localStorage.setItem('pf_sort', sort);
   };
 
+  // View mode toggle
+  const handleViewModeChange = (mode: 'grid' | 'list') => {
+    setViewMode(mode);
+    localStorage.setItem('pf_viewMode', mode);
+  };
+
   // Prompt actions with cloud sync
   const handleUsePrompt = (prompt: Prompt) => {
     navigator.clipboard
@@ -730,10 +740,15 @@ export const App: React.FC = () => {
           tagsWithCounts={tagsWithCounts}
           sortOption={sortOption}
           onSortChange={handleSortChange}
+          viewMode={viewMode}
+          onViewModeChange={handleViewModeChange}
         />
 
         {filteredPrompts.length > 0 ? (
-          <section className="prompts-grid" id="prompts-grid">
+          <section
+            className={`prompts-grid ${viewMode === 'list' ? 'prompts-list-view' : ''}`}
+            id="prompts-grid"
+          >
             {filteredPrompts.map((prompt) => (
               <PromptCard
                 key={prompt.id}
